@@ -28,9 +28,6 @@ hooks {
       }
     }
   }
-  // Fires on `git pull` that merges or fast-forwards. A rebasing pull that rewrites local
-  // commits fires post-rewrite instead, but hk does not expose whether post-rewrite came from
-  // rebase or amend, so hooking it would also run mise install on every `git commit --amend`.
   ["post-merge"] {
     steps {
       ["mise-install"] {
